@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Video to Image Extractor — Free Tool</title>
+
+<!-- Fonts & icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Feather icons -->
+<script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+<!-- AdSense - only one async include required -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2708832535381203" crossorigin="anonymous"></script>
+
+<style>
+:root{
+--bg:#f4f6f9; --card:#fff; --muted:#6b7280; --primary:#0b5cff; --radius:14px; --shadow: 0 6px 18px rgba(2,6,23,0.06);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; margin:0; background:var(--bg); color:#111;}
+header{background:var(--card); box-shadow:var(--shadow); padding:18px 16px; position:sticky; top:0; z-index:40;}
+.container{max-width:1100px; margin:28px auto; padding:0 16px;}
+.header-row{display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:1100px; margin:auto;}
+.brand{display:flex; align-items:center; gap:10px}
+.brand h1{margin:0; font-size:1.15rem; color:var(--primary)}
+main.grid{display:grid; grid-template-columns: 1fr; gap:28px;}
+@media(min-width:1024px){ main.grid{grid-template-columns: 1fr 320px;} }
+
+/* card */
+.card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;}
+
+/* file upload look */
+.file-upload{border:2px dashed #cfe9ff; border-radius:12px; padding:28px; text-align:center; cursor:pointer;}
+.file-upload.dragover{background:rgba(59,130,246,0.04); border-color:#3b82f6}
+
+.buttons{display:flex; gap:10px; margin-top:12px}
+.btn{flex:1; padding:10px 12px; border-radius:10px; border:none; cursor:pointer; color:#fff;}
+.btn.primary{background:linear-gradient(90deg,#2563eb,#0b5cff)}
+.btn.success{background:#16a34a}
+
+/* frames area */
+.frames-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:18px}
+
+/* ad containers */
+.ad { background:#f8fafc; border:1px solid #e6eef9; border-radius:12px; padding:8px; display:flex; align-items:center; justify-content:center; min-height:90px; overflow:hidden;}
+.ad.square{min-height:250px}
+.ad.sidebar{min-height:600px; position:sticky; top:24px;}
+.ad.grid-slot{min-height:250px}
+
+/* footer */
+footer.site{margin-top:30px; padding:20px 0; text-align:center; color:var(--muted)}
+
+/* mobile anchor ad */
+.mobile-anchor{
+position:fixed; left:0; right:0; bottom:0; z-index:9999;
+display:none; align-items:center; justify-content:center; background:linear-gradient(90deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+box-shadow:0 -6px 20px rgba(2,6,23,0.08); padding:8px;
+}
+.mobile-anchor .ad{width:100%; max-width: 640px; border-radius:10px; margin:0 8px}
+
+/* small helpers */
+.muted{color:var(--muted); font-size:0.95rem}
+</style>
+</head>
+<body>
+<header>
+<div class="header-row container">
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="color:#2563eb">
+<rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.5"></rect>
+<path d="M7 8h10M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+</svg>
+<h1>Video → Image Extractor</h1>
+</div>
+
+<nav style="display:flex; gap:14px; align-items:center">
+<a href="#privacy" style="color:var(--muted); text-decoration:none">Privacy</a>
+<a href="#" style="color:var(--muted); text-decoration:none">About</a>
+</nav>
+</div>
+</header>
+
+<!-- Banner / top ad -->
+<div class="container" style="margin-top:14px">
+<div class="card ad" id="banner-ad">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="4330270745"
+data-ad-format="auto"
+data-full-width-responsive="true"
+loading="lazy"></ins>
+</div>
+</div>
+
+<!-- Main layout -->
+<div class="container">
+<main class="grid">
+<!-- left: tool -->
+<section>
+<div class="card">
+<h2 style="margin:0 0 8px 0">🎬 Video to Image — Extract frames in browser</h2>
+<p class="muted" style="margin:0 0 16px 0">All processing is done locally in your browser — files are never uploaded.</p>
+
+<!-- in-article ad -->
+<div class="ad" id="in-article-ad" style="margin-bottom:14px">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="8902310269"
+data-ad-format="fluid"
+data-ad-layout="in-article"
+loading="lazy"></ins>
+</div>
+
+<!-- inputs -->
+<label style="font-weight:600; display:block; margin-bottom:8px">Upload Videos</label>
+<div id="drop-area" class="file-upload" tabindex="0">
+<input id="videoInput" type="file" accept="video/*" multiple style="display:none">
+<div>
+<p style="margin:0 0 8px 0; font-weight:600">Drag & drop videos here</p>
+<p class="muted" style="margin:0 0 10px 0">or click to browse — mp4, webm, mov supported</p>
+<small class="muted">Tip: set start/end times and frame rate below.</small>
+</div>
+</div>
+
+<div style="display:flex; gap:12px; margin-top:12px; flex-wrap:wrap">
+<div style="flex:1; min-width:140px">
+<label class="muted">Start Time (hh:mm:ss)</label>
+<input id="startTime" type="text" value="00:00:00" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e6eef9">
+</div>
+<div style="flex:1; min-width:140px">
+<label class="muted">End Time (hh:mm:ss)</label>
+<input id="endTime" type="text" value="00:00:10" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e6eef9">
+</div>
+<div style="width:120px">
+<label class="muted">Frame Rate</label>
+<input id="frameRate" type="number" min="1" max="60" value="20" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e6eef9">
+</div>
+</div>
+
+<div class="buttons" style="margin-top:14px">
+<button class="btn primary" onclick="extractFrames()">Extract Frames</button>
+<button class="btn success" onclick="downloadAll()">Download ZIP</button>
+<button class="btn" style="background:#ef4444" onclick="resetAll()">Reset</button>
+</div>
+
+<!-- progress -->
+<div id="progressContainer" style="display:none; margin-top:16px">
+<div style="background:#eef2ff; border-radius:10px; overflow:hidden; height:14px">
+<div id="progressFill" style="width:0%; height:100%; background:linear-gradient(90deg,#34d399,#10b981)"></div>
+</div>
+<div id="progressText" class="muted" style="margin-top:8px">Preparing...</div>
+</div>
+
+<!-- frames -->
+<div id="frames" class="frames-grid" style="margin-top:18px"></div>
+</div>
+
+<!-- square ad under tool -->
+<div style="margin-top:20px" class="card">
+<div class="ad square" id="square-ad">
+<ins class="adsbygoogle"
+style="display:inline-block;width:300px;height:250px"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6603449987"
+loading="lazy"></ins>
+</div>
+</div>
+
+<!-- grid ads -->
+<div style="margin-top:22px" class="card">
+<h3 style="margin:0 0 12px 0">Related / Sponsored</h3>
+<div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px">
+<div class="ad grid-slot" id="grid-ad-1">
+<ins class="adsbygoogle"
+style="display:inline-block;width:300px;height:250px"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6709022070"
+loading="lazy"></ins>
+</div>
+<div class="ad grid-slot" id="grid-ad-2">
+<ins class="adsbygoogle"
+style="display:inline-block;width:300px;height:250px"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6962542631"
+loading="lazy"></ins>
+</div>
+<div class="ad grid-slot" id="grid-ad-3">
+<ins class="adsbygoogle"
+style="display:inline-block;width:300px;height:250px"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="6170552754"
+loading="lazy"></ins>
+</div>
+</div>
+</div>
+</section>
+
+<!-- right: sidebar -->
+<aside>
+<div class="card ad sidebar" id="sidebar-ad">
+<ins class="adsbygoogle"
+style="display:inline-block;width:300px;height:600px"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="5978981067"
+loading="lazy"></ins>
+</div>
+
+<!-- small info card -->
+<div class="card" style="margin-top:16px">
+<h4 style="margin:0 0 8px 0">How it works</h4>
+<p class="muted" style="margin:0">The page extracts frames using a hidden canvas — everything runs in your browser. You control start/end and FPS.</p>
+</div>
+</aside>
+</main>
+
+<!-- Footer ad -->
+<div style="margin-top:26px">
+<div class="card ad" id="footer-ad">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="5204368716"
+data-ad-format="auto"
+data-full-width-responsive="true"
+loading="lazy"></ins>
+</div>
+</div>
+
+<!-- Privacy policy -->
+<div id="privacy" class="card" style="margin-top:20px">
+<h3 style="margin:0 0 8px 0">Privacy Policy</h3>
+<p class="muted" style="margin:0 0 8px 0"><strong>Last updated:</strong> September 2025</p>
+<p style="margin:0 0 8px 0" class="muted">This tool processes videos locally in your browser. Files are not uploaded to our servers. We do not collect, store, or share your files or extracted images. By using this tool you accept responsibility for content you upload.</p>
+</div>
+
+<footer class="site">
+<div style="max-width:1100px; margin:auto">
+<div style="margin-bottom:8px">© 2025 Video to Image Extractor — Made with ❤️ by Noah</div>
+<div class="muted"></div>
+</div>
+</footer>
+</div>
+
+<!-- Mobile anchor ad (sticky bottom) -->
+<div class="mobile-anchor" id="mobile-anchor" aria-hidden="true">
+<div class="ad" style="width:100%; max-width:640px">
+<ins class="adsbygoogle"
+style="display:block"
+data-ad-client="ca-pub-2708832535381203"
+data-ad-slot="1265123705"
+data-ad-format="auto"
+loading="lazy"></ins>
+</div>
+</div>
+
+<!-- Hidden canvas for processing -->
+<canvas id="canvas" style="display:none"></canvas>
+
+<!-- Third-party libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<script>
+// Feather icons
+feather.replace();
+
+/* ---------------------------
+Video frame extraction logic
+(unchanged, local processing)
+--------------------------- */
+async function extractFrames(){
+const files = document.getElementById('videoInput').files;
+if(!files || files.length === 0){ alert('Please select at least one video'); return; }
+
+const start = timeToSeconds(document.getElementById('startTime').value || '00:00:00');
+const end = timeToSeconds(document.getElementById('endTime').value || '00:00:10');
+const frameRate = Math.min(60, parseInt(document.getElementById('frameRate').value || '20', 10));
+const interval = 1 / Math.max(1, frameRate);
+
+const framesContainer = document.getElementById('frames');
+framesContainer.innerHTML = '';
+const progressContainer = document.getElementById('progressContainer');
+const progressFill = document.getElementById('progressFill');
+const progressText = document.getElementById('progressText');
+progressContainer.style.display = 'block';
+progressFill.style.width = '0%';
+progressText.textContent = 'Preparing...';
+
+for(const file of files){
+const url = URL.createObjectURL(file);
+const video = document.createElement('video');
+video.preload = 'auto';
+video.src = url;
+await video.play().catch(()=>{});
+video.pause();
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = video.videoWidth || 640;
+canvas.height = video.videoHeight || 360;
+
+const totalFrames = Math.max(1, Math.floor((end - start) / interval));
+let extracted = 0;
+
+for(let t = start; t <= end; t += interval){
+extracted++;
+progressFill.style.width = ((extracted/totalFrames)*100).toFixed(2) + '%';
+progressText.textContent = `Extracting ${extracted}/${totalFrames}`;
+await captureFrame(video, t, canvas, ctx, framesContainer, file.name);
+}
+URL.revokeObjectURL(url);
+}
+progressText.textContent = '✅ Extraction complete';
+}
+
+function captureFrame(video, time, canvas, ctx, container, filename){
+return new Promise(resolve=>{
+video.currentTime = time;
+video.onseeked = ()=>{
+ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+const img = document.createElement('img');
+img.src = canvas.toDataURL('image/png');
+img.style.width = '100%';
+const div = document.createElement('div');
+div.className = 'card';
+div.style.padding = '8px';
+div.innerHTML = `<div style="font-size:12px;color:${getComputedStyle(document.documentElement).getPropertyValue('--muted') || '#6b7280'}; margin-bottom:6px">Time: ${formatTime(time)}</div>`;
+div.prepend(img);
+container.appendChild(div);
+resolve();
+};
+// fallback seeked timeout
+setTimeout(()=>resolve(), 1500);
+});
+}
+
+function downloadAll(){
+const imgs = document.querySelectorAll('#frames img');
+if(!imgs.length) return alert('No frames to download');
+const zip = new JSZip();
+imgs.forEach((img, i)=>{
+const b64 = img.src.split(',')[1];
+zip.file(`frame_${i+1}.png`, b64, {base64:true});
+});
+zip.generateAsync({type:'blob'}).then(content => saveAs(content,'frames.zip'));
+}
+
+function resetAll(){
+document.getElementById('frames').innerHTML = '';
+document.getElementById('videoInput').value = '';
+document.getElementById('startTime').value = '00:00:00';
+document.getElementById('endTime').value = '00:00:10';
+document.getElementById('frameRate').value = '20';
+document.getElementById('progressContainer').style.display = 'none';
+}
+
+function timeToSeconds(hms){
+const [h='0',m='0',s='0'] = (hms||'00:00:00').split(':');
+return Number(h)*3600 + Number(m)*60 + Number(s);
+}
+function formatTime(seconds){
+const h = String(Math.floor(seconds/3600)).padStart(2,'0');
+const m = String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+const s = String(Math.floor(seconds%60)).padStart(2,'0');
+return `${h}-${m}-${s}`;
+}
+
+// Drag & drop wiring
+(function(){
+const drop = document.getElementById('drop-area');
+const input = document.getElementById('videoInput');
+drop.addEventListener('click', ()=> input.click());
+drop.addEventListener('dragover', e=>{ e.preventDefault(); drop.classList.add('dragover'); });
+drop.addEventListener('dragleave', ()=> drop.classList.remove('dragover'));
+drop.addEventListener('drop', e=>{ e.preventDefault(); drop.classList.remove('dragover'); input.files = e.dataTransfer.files; });
+})();
+
+/* ---------------------------
+Ad initialization + rotation
+- refreshAd replaces ins and pushes adsbygoogle
+- grid ads rotate among additional slots
+- auto-refresh interval = 60s
+--------------------------- */
+(function(){
+// mapping of persistent ad slots
+const ads = [
+{ id: 'banner-ad', slot: '4330270745', style: 'display:block' },
+{ id: 'in-article-ad', slot: '8902310269', style: 'display:block' },
+{ id: 'square-ad', slot: '6603449987', style: 'display:inline-block;width:300px;height:250px' },
+{ id: 'grid-ad-1', slot: '6709022070', style: 'display:inline-block;width:300px;height:250px' },
+{ id: 'grid-ad-2', slot: '6962542631', style: 'display:inline-block;width:300px;height:250px' },
+{ id: 'grid-ad-3', slot: '6170552754', style: 'display:inline-block;width:300px;height:250px' },
+{ id: 'sidebar-ad', slot: '5978981067', style: 'display:inline-block;width:300px;height:600px' },
+{ id: 'footer-ad', slot: '5204368716', style: 'display:block' },
+{ id: 'mobile-anchor', slot: '1265123705', style: 'display:block' }
+];
+
+// additional slots used for rotation in grid
+const gridRotationSlots = ['6709022070','6962542631','6170552754','1265123705','6325878694','8902310269'];
+
+// helper to create ins element string
+function createIns(slot, style){
+const ins = document.createElement('ins');
+ins.className = 'adsbygoogle';
+ins.setAttribute('style', style);
+ins.setAttribute('data-ad-client', 'ca-pub-2708832535381203');
+ins.setAttribute('data-ad-slot', slot);
+ins.setAttribute('loading', 'lazy');
+return ins;
+}
+
+// refresh single ad container
+function refreshAd(containerId, slot, style){
+const container = document.getElementById(containerId);
+if(!container) return;
+// clear (keeps card wrappers)
+container.innerHTML = '';
+const ins = createIns(slot, style || 'display:block');
+container.appendChild(ins);
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){ /* ignore */ }
+}
+
+// init all persistent ads
+ads.forEach(a=>{
+// container id mismatch for mobile-anchor: HTML id is 'mobile-anchor' (wrapper). We want to target the inner ins location
+if(a.id === 'mobile-anchor'){
+const mobileAnchor = document.getElementById('mobile-anchor');
+if(mobileAnchor){
+mobileAnchor.innerHTML = '';
+const wrapper = document.createElement('div');
+wrapper.className = 'ad';
+const ins = createIns(a.slot, a.style);
+wrapper.appendChild(ins);
+mobileAnchor.appendChild(wrapper);
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+}
+} else {
+refreshAd(a.id, a.slot, a.style);
+}
+});
+
+// auto-refresh every 60s for persistent ads (except mobile anchor which we still refresh)
+setInterval(()=>{
+ads.forEach(a=>{
+if(a.id === 'grid-ad-1' || a.id === 'grid-ad-2' || a.id === 'grid-ad-3'){
+// grid rotation handled below
+return;
+}
+// refresh
+if(a.id === 'mobile-anchor'){
+const mobileAnchor = document.getElementById('mobile-anchor');
+if(mobileAnchor){
+mobileAnchor.innerHTML = '';
+const wrapper = document.createElement('div');
+wrapper.className = 'ad';
+const ins = createIns(a.slot, a.style);
+wrapper.appendChild(ins);
+mobileAnchor.appendChild(wrapper);
+try{ (adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
+}
+} else {
+refreshAd(a.id, a.slot, a.style);
+}
+});
+}, 60000);
+
+// rotate grid slots independently every 60s
+let rotIndex = 0;
+setInterval(()=>{
+const gridIds = ['grid-ad-1','grid-ad-2','grid-ad-3'];
+gridIds.forEach((gid, i)=>{
+const slot = gridRotationSlots[(rotIndex + i) % gridRotationSlots.length];
+refreshAd(gid, slot, 'display:inline-block;width:300px;height:250px');
+});
+rotIndex = (rotIndex + 1) % gridRotationSlots.length;
+}, 60000);
+
+// show mobile anchor on small screens
+function toggleMobileAnchor(){
+const isMobile = window.matchMedia('(max-width:767px)').matches;
+const anchor = document.getElementById('mobile-anchor');
+if(!anchor) return;
+anchor.style.display = isMobile ? 'flex' : 'none';
+}
+toggleMobileAnchor();
+window.addEventListener('resize', toggleMobileAnchor);
+})();
+</script>
+</body>
+</html>
